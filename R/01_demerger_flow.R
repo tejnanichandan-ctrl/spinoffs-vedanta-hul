@@ -21,5 +21,5 @@ p <- ggplot() +
            label = "Legal route: Companies Act, 2013, ss. 230\u2013232 (NCLT)   |   Tax-neutral: Income-tax Act, 2025, s. 2(35)") +
   scale_fill_identity() + scale_colour_identity() +
   coord_cartesian(xlim = c(-0.2, 12.2), ylim = c(0.6, 4.5)) +
-  theme_void() + theme(plot.background = element_rect(fill = "white", colour = NA))
+  theme_void() + theme(plot.background = element_rect(fill = pal$panel, colour = NA))
 save_fig(p, "fig1_demerger_flow", 7.5, 2.9)

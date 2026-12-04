@@ -1,24 +1,24 @@
-# Figure 7: Book value (cost share) versus market value (listing price) of Vedanta's new companies.
-# Two measures on different scales, so two panels instead of a dual axis.
+# Figure 7: Book value (share of cost) vs market value (share of listing-day value).
+# Both are percentages of the same total, so they share one axis.
 source("R/00_setup.R")
 
-ca <- read_csv("data/cost_apportionment.csv", show_col_types = FALSE) |> filter(group == "Vedanta", company != "Vedanta Ltd")
-vp <- read_csv("data/vedanta_value_per_share.csv", show_col_types = FALSE) |> filter(stage == "After", component != "Vedanta Ltd")
-lv <- c("Aluminium", "Oil & Gas", "Power", "Iron & Steel")
-d <- rbind(
-  data.frame(panel = "Share of cost (book value, %)", company = ca$company, value = ca$cost_share_pct,
-             label = paste0(formatC(ca$cost_share_pct, format = "f", digits = 2), "%")),
-  data.frame(panel = "Listing price on NSE (\u20b9)", company = vp$component, value = vp$value_inr,
-             label = paste0("\u20b9", format(vp$value_inr, drop0trailing = TRUE, trim = TRUE)))
-) |> mutate(company = factor(company, levels = rev(lv)),
-            panel = factor(panel, levels = c("Share of cost (book value, %)", "Listing price on NSE (\u20b9)")))
+ca <- read_csv("data/cost_apportionment.csv", show_col_types = FALSE) |> filter(group == "Vedanta")
+vp <- read_csv("data/vedanta_value_per_share.csv", show_col_types = FALSE) |> filter(stage == "After")
+mk <- vp |> mutate(share = value_inr / sum(value_inr) * 100) |> select(company = component, market = share)
+d <- ca |> select(company, book = cost_share_pct) |> left_join(mk, by = "company") |>
+  tidyr::pivot_longer(c(book, market), names_to = "basis", values_to = "pct") |>
+  mutate(basis = factor(ifelse(basis == "book", "Book value (share of cost)", "Market value (share of ₹933 on 15 Jun 2026)"),
+                        levels = c("Book value (share of cost)", "Market value (share of ₹933 on 15 Jun 2026)")),
+         company = factor(company, levels = rev(c("Aluminium", "Vedanta Ltd", "Oil & Gas", "Power", "Iron & Steel"))))
 
-p <- ggplot(d, aes(value, company, fill = company)) +
-  geom_col(width = 0.55) +
-  geom_text(aes(label = label), hjust = -0.15, size = 3.2) +
-  facet_wrap(~panel, scales = "free_x") +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.3))) +
-  scale_fill_manual(values = company_cols, guide = "none") +
-  labs(x = NULL, y = NULL) +
-  theme_report() + theme(strip.text = element_text(face = "bold", colour = pal$ink, size = 10))
-save_fig(p, "fig7_book_vs_market", 7.5, 2.7)
+p <- ggplot(d, aes(pct, company, fill = basis, group = forcats::fct_rev(basis))) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.7) +
+  geom_text(aes(label = sprintf("%.1f", pct)), position = position_dodge(width = 0.75), hjust = -0.2, size = 3.3, fontface = "bold", family = "Roboto") +
+  scale_fill_manual(values = c(pal$navy, pal$blue)) +
+  scale_x_continuous(limits = c(0, 66), breaks = seq(0, 60, 20), expand = c(0, 0)) +
+  labs(title = "Small in the books, big in the market",
+       subtitle = "Each Vedanta company's share of book value vs its share of market value (in %)",
+       x = NULL, y = NULL,
+       caption = "Source: Business Today (27 May 2026); NewsBytes (15 Jun 2026); group calculations.") +
+  theme_mint() + theme(axis.text.y = element_text(colour = pal$ink))
+save_fig(p, "fig7_book_vs_market", 7.5, 3.1)

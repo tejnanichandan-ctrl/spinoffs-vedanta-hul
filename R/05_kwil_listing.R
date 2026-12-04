@@ -1,31 +1,21 @@
-# Figure 5: Kwality Wall's listing vs reference price, plus HUL after the demerger
+# Figure 5: Kwality Wall's listing vs reference price, plus HUL after the demerger (newspaper style)
 source("R/00_setup.R")
 
-k <- read_csv("data/kwil_listing.csv", show_col_types = FALSE) |>
-  mutate(measure = factor(measure, levels = measure))
+k <- read_csv("data/kwil_listing.csv", show_col_types = FALSE) |> mutate(measure = factor(measure, levels = rev(measure)))
 h <- read_csv("data/hul_post_demerger.csv", show_col_types = FALSE)
 disc <- (k$value_inr[2] - k$value_inr[1]) / k$value_inr[1] * 100
 
-p1 <- ggplot(k, aes(measure, value_inr, fill = measure)) +
+p <- ggplot(k, aes(value_inr, measure, fill = measure)) +
   geom_col(width = 0.55) +
-  geom_text(aes(label = inr(value_inr)), vjust = -0.5, fontface = "bold", size = 3.6) +
-  scale_fill_manual(values = c(pal$grey, pal$blue), guide = "none") +
-  scale_y_continuous(limits = c(0, 50), expand = c(0, 0)) +
-  labs(title = sprintf("KWIL listing, 16 Feb 2026: %.1f%%", disc), x = NULL, y = "\u20b9 per share") +
-  theme_report(10) + theme(panel.grid.major.y = element_line(colour = "#eeeeee"), panel.grid.major.x = element_blank())
-
-tiles <- data.frame(y = c(0.7, 0.2), big = sprintf("%+.2f%%", h$value_pct),
-                    small = paste0(h$metric, "\n", h$label))
-p2 <- ggplot(tiles) +
-  geom_text(aes(0, y + 0.08, label = big), hjust = 0, fontface = "bold", size = 7, colour = pal$navy) +
-  geom_text(aes(0, y - 0.1, label = small), hjust = 0, size = 3, colour = pal$sub, lineheight = 0.9) +
-  coord_cartesian(xlim = c(0, 1), ylim = c(0, 1)) + theme_void()
-
-# combine side by side without extra packages
-dir.create("figures", showWarnings = FALSE)
-ragg::agg_png("figures/fig5_kwil_listing.png", width = 7.5, height = 2.8, units = "in", res = 250, background = "white")
-grid::grid.newpage()
-grid::pushViewport(grid::viewport(layout = grid::grid.layout(1, 2, widths = grid::unit(c(1.3, 1), "null"))))
-print(p1, vp = grid::viewport(layout.pos.row = 1, layout.pos.col = 1))
-print(p2, vp = grid::viewport(layout.pos.row = 1, layout.pos.col = 2))
-invisible(dev.off()); message("saved figures/fig5_kwil_listing.png")
+  geom_text(aes(label = inr(value_inr)), hjust = -0.15, fontface = "bold", size = 4, family = "Roboto") +
+  annotate("text", x = 60, y = 1.5, label = sprintf("%.1f%%", disc), fontface = "bold", size = 9, colour = pal$blue, family = "Roboto") +
+  annotate("text", x = 60, y = 1.05, label = "below the reference price\non day one", size = 3.2, colour = pal$sub, lineheight = 0.9, family = "Roboto") +
+  scale_fill_manual(values = c(pal$blue, pal$grey), guide = "none") +
+  scale_x_continuous(limits = c(0, 80), breaks = seq(0, 40, 10), expand = c(0, 0)) +
+  labs(title = "Ice cream lost its chill on debut",
+       subtitle = "Kwality Wall's (India) on the NSE, 16 February 2026 (₹ per share)",
+       x = NULL, y = NULL,
+       caption = sprintf("HUL after the demerger: share %+.2f%% on record date (5 Dec 2025); sales %+.2f%% in Q1 FY27.\nSource: Capital Market (2–15 Mar 2026; 31 Aug–13 Sep 2026); Business Standard (5 Dec 2025).",
+                         h$value_pct[1], h$value_pct[2])) +
+  theme_mint()
+save_fig(p, "fig5_kwil_listing", 7.5, 2.9)

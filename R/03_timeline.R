@@ -15,8 +15,8 @@ p <- ggplot(tl, aes(x, y)) +
   geom_text(aes(label = date_label), nudge_y = 0.2, fontface = "bold", size = 3.0, colour = pal$ink) +
   geom_text(aes(label = event), nudge_y = -0.25, size = 2.8, colour = pal$sub, lineheight = 0.85, vjust = 1) +
   annotate("text", x = -0.55, y = c(1.38, 0.38), label = c("Vedanta", "HUL"), hjust = 0, fontface = "bold", size = 3.8) +
-  scale_fill_manual(values = c(Vedanta = pal$blue, HUL = pal$orange), guide = "none") +
-  scale_colour_manual(values = c(Vedanta = pal$blue, HUL = pal$orange), guide = "none") +
+  scale_fill_manual(values = c(Vedanta = pal$navy, HUL = pal$blue), guide = "none") +
+  scale_colour_manual(values = c(Vedanta = pal$navy, HUL = pal$blue), guide = "none") +
   coord_cartesian(xlim = c(-0.6, 5.5), ylim = c(-0.7, 1.45)) +
-  theme_void() + theme(plot.background = element_rect(fill = "white", colour = NA))
+  theme_void() + theme(plot.background = element_rect(fill = pal$panel, colour = NA))
 save_fig(p, "fig3_timeline", 7.5, 3.3)
