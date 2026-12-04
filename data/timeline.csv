@@ -1,0 +1,12 @@
+company,order,date_label,event,source
+Vedanta,1,29 Sep 2023,Board approves the plan,"Business Standard, 29 Sep 2023"
+Vedanta,2,20 Apr 2026,Board fixes the dates,"Moneylife, 21 Apr 2026"
+Vedanta,3,30 Apr 2026,Ex-date,"Moneylife, 21 Apr 2026"
+Vedanta,4,1 May 2026,Record and effective date,"Moneylife, 21 Apr 2026"
+Vedanta,5,15 Jun 2026,4 companies list,"Outlook Business, 15 Jun 2026"
+HUL,1,Mar 2024,Unilever's global split,"FoodNavigator, 19 Mar 2024"
+HUL,2,25 Nov 2024,In-principle approval,"Upstox, 26 Nov 2024"
+HUL,3,30 Oct 2025,NCLT sanction,"Business Today, 2 Dec 2025"
+HUL,4,1 Dec 2025,Effective date,"Business Today, 2 Dec 2025"
+HUL,5,5 Dec 2025,Record date,"Business Today, 2 Dec 2025"
+HUL,6,16 Feb 2026,KWIL lists,"Angel One, 2026"

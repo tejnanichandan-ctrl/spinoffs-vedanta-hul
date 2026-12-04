@@ -1,0 +1,25 @@
+Working 1: value per original Vedanta share
+  After (15 Jun 2026) = 311.20 + 522.00 + 41.80 + 38.00 + 20.00 = Rs 933.00
+  Before (17 Apr 2026) = Rs 787.50
+  Change = 18.5%
+
+Working 2: KWIL listing discount
+  (29.80 - 40.20) / 40.20 x 100 = -25.9%
+  vs Nuvama estimate Rs 50-55: 40% to 46% lower
+
+Working 3: cost apportionment for 100 shares (illustrative purchase prices)
+   group      company cost_share_pct cost_100 cost_per_share
+ Vedanta  Vedanta Ltd          52.34    26170         261.70
+ Vedanta    Oil & Gas          21.49    10745         107.45
+ Vedanta        Power          12.23     6115          61.15
+ Vedanta    Aluminium           7.15     3575          35.75
+ Vedanta Iron & Steel           6.79     3395          33.95
+     HUL          HUL          98.09   235416        2354.16
+     HUL         KWIL           1.91     4584          45.84
+
+  Totals check:
+# A tibble: 2 × 3
+  group     pct   cost
+  <chr>   <dbl>  <dbl>
+1 HUL       100 240000
+2 Vedanta   100  50000
