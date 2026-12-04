@@ -27,7 +27,7 @@ data/          input data (CSV), one source column per row
 R/00_setup.R   packages, colour palette, theme, save helper
 R/01-08_*.R    one script per figure
 workings/      workings.R (Workings 1-3 in the essay) and its output
-docs/          Workings_Explained_Figures_1-8.docx (every calculation, step by step)
+docs/          section_workings/: one working file per essay section, plus the full sources list
 figures/       generated PNGs (250 dpi)
 run_all.R      rebuilds every figure and the workings
 ```
