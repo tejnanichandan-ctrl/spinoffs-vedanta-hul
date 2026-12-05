@@ -21,3 +21,18 @@ w3 <- ca |> mutate(cost_100 = round(cost_share_pct / 100 * buy[group] * 100),
                    cost_per_share = round(cost_share_pct / 100 * buy[group], 2))
 print(as.data.frame(w3[, c("group", "company", "cost_share_pct", "cost_100", "cost_per_share")]), row.names = FALSE)
 cat("\n  Totals check:\n"); print(w3 |> group_by(group) |> summarise(pct = sum(cost_share_pct), cost = sum(cost_100)))
+
+cat("\nWorking 5: Vedanta Resources debt (US$ bn)\n")
+d <- read_csv("data/vrl_debt.csv", show_col_types = FALSE)
+print(as.data.frame(d[, c("label", "gross_debt_usd_bn")]), row.names = FALSE)
+cat(sprintf("  Fall Mar 2022 to Jun 2025 = %.1f bn (%.1f%%)\n", d$gross_debt_usd_bn[1] - tail(d$gross_debt_usd_bn, 1),
+            (d$gross_debt_usd_bn[1] - tail(d$gross_debt_usd_bn, 1)) / d$gross_debt_usd_bn[1] * 100))
+
+cat("\nWorking 6: Magnum's open offer for Kwality Wall's\n")
+total <- 2349591262; sold <- 1454412858; sought <- 610893729; got <- 142126; price <- 21.33
+cat(sprintf("  26%% of total shares = %.1f -> offer for %s shares\n", total * 0.26, format(sought, big.mark = ",")))
+cat(sprintf("  Maximum cost = %.2f crore\n", sought * price / 1e7))
+cat(sprintf("  Price paid to Unilever per share = %.2f\n", 29978379437.58 / sold))
+cat(sprintf("  Offer vs market (25.22) = %.1f%%\n", (price - 25.22) / 25.22 * 100))
+cat(sprintf("  Tendered = %.3f%% of offer; amount paid = Rs %.2f\n", got / sought * 100, got * price))
+cat(sprintf("  Holding before %.2f%%, after %.2f%%\n", sold / total * 100, (sold + got) / total * 100))

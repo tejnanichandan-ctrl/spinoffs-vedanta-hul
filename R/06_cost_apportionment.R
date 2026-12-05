@@ -1,18 +1,19 @@
-# Figure 6: Apportionment of the original cost of acquisition (newspaper style)
+# Figure 6: Apportionment of the original cost of acquisition (Mint style)
 source("R/00_setup.R")
 
+lv <- c("Vedanta Ltd", "Oil & Gas", "Power", "Aluminium", "Iron & Steel", "HUL", "KWIL")
 ca <- read_csv("data/cost_apportionment.csv", show_col_types = FALSE) |>
-  mutate(company = factor(company, levels = rev(c("Vedanta Ltd", "Oil & Gas", "Power", "Aluminium", "Iron & Steel", "HUL", "KWIL"))),
+  mutate(company = factor(company, levels = rev(lv)),
          group = factor(group, levels = c("HUL", "Vedanta")),
-         inside = ifelse(cost_share_pct > 10, paste0(cost_share_pct, "%"), ""))
+         inside = ifelse(cost_share_pct > 6, paste0(cost_share_pct, "%"), ""))
 
 p <- ggplot(ca, aes(cost_share_pct, group, fill = company)) +
-  geom_col(width = 0.6, colour = pal$panel, linewidth = 0.6) +
-  geom_text(aes(label = inside, colour = company %in% c("Vedanta Ltd", "HUL", "Oil & Gas")), position = position_stack(vjust = 0.5),
-            fontface = "bold", size = 3.6, family = "Roboto", show.legend = FALSE) +
-  annotate("text", x = 101, y = "HUL", label = "KWIL 1.91%", hjust = 0, size = 3.4, fontface = "bold", family = "Roboto") +
-  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = pal$ink)) +
-  scale_fill_manual(values = company_cols, breaks = c("Vedanta Ltd", "Oil & Gas", "Power", "Aluminium", "Iron & Steel", "KWIL"),
+  geom_col(width = 0.6, colour = pal$panel, linewidth = 0.8) +
+  geom_text(aes(label = inside, group = company, colour = company %in% c("Aluminium", "KWIL")), position = position_stack(vjust = 0.5),
+            family = FONTH, fontface = "bold", size = 3.3, show.legend = FALSE) +
+  annotate("text", x = 101.5, y = "HUL", label = "KWIL 1.91%", hjust = 0, size = 3.4, family = FONTH, fontface = "bold") +
+  scale_colour_manual(values = c(`TRUE` = pal$ink, `FALSE` = "white")) +
+  scale_fill_manual(values = company_cols, breaks = lv[1:5],
                     labels = function(x) paste0(x, " ", ca$cost_share_pct[match(x, ca$company)], "%")) +
   scale_x_continuous(limits = c(0, 118), breaks = seq(0, 100, 25), expand = c(0, 0)) +
   labs(title = "The parent keeps most of the cost",
@@ -20,5 +21,5 @@ p <- ggplot(ca, aes(cost_share_pct, group, fill = company)) +
        x = NULL, y = NULL,
        caption = "Split is based on net worth (book value), as announced by the companies.\nSource: Business Today (27 May 2026); FilingReader, BSE filing (13 Dec 2025).") +
   theme_mint() + theme(axis.text.y = element_text(face = "bold", colour = pal$ink)) +
-  guides(fill = guide_legend(nrow = 2))
+  guides(fill = guide_legend(nrow = 1))
 save_fig(p, "fig6_cost_apportionment", 7.5, 2.9)

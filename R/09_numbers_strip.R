@@ -13,14 +13,14 @@ tiles <- data.frame(
             "gain over the\npre-demerger price\nof ₹787.50",
             "Kwality Wall's listing\nprice vs its reference\nprice (16 Feb 2026)",
             "share of cost given to\nVedanta Aluminium, the\nhighest-priced listing"),
-  col = c(pal$navy, pal$blue, pal$navy, pal$blue, pal$navy)
+  col = c(pal$crimson, pal$brown, pal$crimson, pal$brown, pal$crimson)
 )
 p <- ggplot(tiles) +
-  geom_text(aes(x, 1.55, label = big, colour = col), size = 7.2, fontface = "bold", family = "Roboto") +
-  geom_text(aes(x, 0.85, label = small), size = 2.9, colour = pal$sub, lineheight = 0.95, family = "Roboto") +
-  geom_segment(data = data.frame(x = 1.5:4.5), aes(x = x, xend = x, y = 0.45, yend = 1.85), colour = "#CFCFCF", linewidth = 0.4) +
-  annotate("text", x = 0.5, y = 2.25, label = "SPIN-OFFS IN NUMBERS", hjust = 0, fontface = "bold", size = 4.2, colour = pal$ink, family = "Roboto") +
+  geom_text(aes(x, 1.55, label = big, colour = col), size = 7.2, fontface = "bold", family = FONTH) +
+  geom_text(aes(x, 0.85, label = small), size = 2.9, colour = pal$ink, lineheight = 0.95, family = FONT) +
+  geom_segment(data = data.frame(x = 1.5:4.5), aes(x = x, xend = x, y = 0.45, yend = 1.85), colour = pal$grid, linetype = "dotted", linewidth = 0.4) +
+  coral_box(0.5, 2.38, "SPIN-OFFS IN NUMBERS", w = 1.35, h = 0.3) +
   scale_colour_identity() +
-  coord_cartesian(xlim = c(0.5, 5.5), ylim = c(0.4, 2.4)) +
+  coord_cartesian(xlim = c(0.5, 5.5), ylim = c(0.4, 2.45), clip = "off") +
   theme_void() + theme(plot.background = element_rect(fill = pal$panel, colour = NA), plot.margin = margin(8, 10, 8, 10))
 save_fig(p, "fig9_numbers_strip", 7.5, 1.9)
