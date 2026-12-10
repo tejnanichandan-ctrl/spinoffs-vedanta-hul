@@ -18,4 +18,4 @@ p <- ggplot(path, aes(step, price, group = 1)) +
   scale_x_discrete(expand = expansion(add = c(0.4, 1.35))) +
   coord_cartesian(clip = "off") +
   theme_ppt() + theme(axis.text.y = element_blank(), axis.text.x = element_text(family = HEAD, face = "bold", colour = ppt$ink, size = 13))
-save_ppt(p, "ppt_kwil_path", 8.3, 3.3)
+save_ppt(p, "ppt_kwil_path", 8.3, 4.1)

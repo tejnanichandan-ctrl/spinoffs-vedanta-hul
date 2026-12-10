@@ -24,4 +24,4 @@ p <- ggplot() +
   scale_x_discrete(expand = expansion(add = c(0.45, 1.25))) +
   coord_cartesian(clip = "off") +
   theme_ppt() + theme(axis.text.y = element_blank(), axis.text.x = element_text(family = HEAD, face = "bold", colour = ppt$ink, size = 13))
-save_ppt(p, "ppt_value", 8.3, 3.7)
+save_ppt(p, "ppt_value", 8.3, 4.5)
