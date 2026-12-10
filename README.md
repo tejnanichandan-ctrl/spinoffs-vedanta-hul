@@ -36,6 +36,7 @@ A second set of charts, drawn from the same CSV files for the slides rather than
 | `figures/ppt/ppt_debt.png` | Rationale | Vedanta Resources' gross debt, US$9.7 bn to US$4.8 bn |
 | `figures/ppt/ppt_cost_donuts.png` | Accounting | Cost split on net worth, as two donuts (Vedanta, HUL) |
 | `figures/ppt/ppt_slope.png` | Accounting | Each company's share of book value vs share of market value |
+| `figures/ppt/ppt_book_market_bars.png` | Accounting (slide 6) | Same comparison as grouped bars with axes and gridlines |
 
 ## Repository layout
 
@@ -85,4 +86,3 @@ Each CSV row names its source. Main sources: *Capital Market* (fortnightly issue
 
 Code: MIT (see `LICENSE`).
 
-- `R/ppt/06_ppt_book_market_bars.R` → `figures/ppt/ppt_book_market_bars.png`: book value vs market value share of each Vedanta company, grouped bars with axes and gridlines (slide 6).
