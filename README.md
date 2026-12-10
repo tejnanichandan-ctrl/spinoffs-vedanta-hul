@@ -25,6 +25,18 @@ Subject teacher: Dr. Tessy Thadathil · Division D · Academic Year 2026–2027
 | `figures/fig11_open_offer.png` | Working 3 | Magnum's open offer for Kwality Wall's: prices and result |
 | `figures/fig12_networth_waffle.png` | Working 1 | How every ₹100 of a Vedanta shareholder's cost was split |
 
+## Presentation charts (`figures/ppt/`)
+
+A second set of charts, drawn from the same CSV files for the slides rather than the essay: bigger type, labels on the data instead of legends, no titles inside the chart (the slide carries the heading), and brand colours so the two companies read apart at a glance. Vedanta uses Yale blue and leaf green with three companion colours for its new companies; HUL uses Unilever blue. Code is in `R/ppt/`, with shared settings in `R/ppt/00_ppt_setup.R` (fonts: Montserrat and Inter).
+
+| File | Slide | What it shows |
+|---|---|---|
+| `figures/ppt/ppt_value.png` | Outcomes | One Vedanta share: ₹787.50 before, ₹271.55 on the ex-date, ₹933 once all five listed |
+| `figures/ppt/ppt_kwil_path.png` | Outcomes | Kwality Wall's price path, reference ₹40.20 to the ₹21.33 open offer |
+| `figures/ppt/ppt_debt.png` | Rationale | Vedanta Resources' gross debt, US$9.7 bn to US$4.8 bn |
+| `figures/ppt/ppt_cost_donuts.png` | Accounting | Cost split on net worth, as two donuts (Vedanta, HUL) |
+| `figures/ppt/ppt_slope.png` | Accounting | Each company's share of book value vs share of market value |
+
 ## Repository layout
 
 ```
