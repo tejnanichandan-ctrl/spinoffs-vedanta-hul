@@ -84,3 +84,5 @@ Each CSV row names its source. Main sources: *Capital Market* (fortnightly issue
 ## Licence
 
 Code: MIT (see `LICENSE`).
+
+- `R/ppt/06_ppt_book_market_bars.R` → `figures/ppt/ppt_book_market_bars.png`: book value vs market value share of each Vedanta company, grouped bars with axes and gridlines (slide 6).
