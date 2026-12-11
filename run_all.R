@@ -5,3 +5,5 @@ for (s in scripts) { message("running ", s); source(s, local = new.env()) }
 for (s in sort(list.files("R/ppt", pattern = "^0[1-9]_.*\\.R$", full.names = TRUE))) { message("running ", s); source(s, local = new.env()) }
 sink("workings/workings_output.txt"); source("workings/workings.R"); sink()
 message("workings written to workings/workings_output.txt")
+# case-competition chart set used in the final deck (figures/ppt2/)
+for (s in sort(list.files("R/ppt2", pattern = "^0[1-9]_.*\\.R$", full.names = TRUE))) { message("running ", s); source(s, local = new.env()) }

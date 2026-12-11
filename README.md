@@ -86,3 +86,16 @@ Each CSV row names its source. Main sources: *Capital Market* (fortnightly issue
 
 Code: MIT (see `LICENSE`).
 
+
+## Final deck charts (R/ppt2 → figures/ppt2)
+
+Case-competition style: axis lines, light gridlines, units on axes, direct labels and one callout per chart.
+Vedanta companies use greens plus three companion colours; HUL uses blues (palette checked for colour-blind separation).
+
+| File | Slide | Shows |
+|---|---|---|
+| `case_value_waterfall.png` | Listing | ₹787.50 → ₹933 value bridge across the five Vedanta companies |
+| `case_kwil_price.png` | Listing | Kwality Wall's reference, listing and market price vs the ₹21.33 open offer |
+| `case_vrl_debt.png` | Purpose | Vedanta Resources gross debt, Mar 2022 – Jun 2025 |
+| `case_cost_split.png` | Investor cost | Share of a holder's original cost per company (Vedanta and HUL) |
+| `case_book_market.png` | Investor cost | Book-value share vs market-value share, by Vedanta company |
