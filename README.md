@@ -58,23 +58,22 @@ The spot illustrations on slides 2, 3, 4, 6 and 7 are in [`assets/illustrations/
 
 Every chart in the essay and the deck is drawn in R with ggplot2 from the CSV files in `data/`. Nothing was drawn by hand.
 
-**Essay figures** (`R/01–12_*.R` → `figures/`)
+**Essay figures** (`R/essay2/essay_figures.R` → `figures/essay2/`). The final essay uses this set. Each chart follows four outside references: the title states the conclusion ([hire-your-mck](https://github.com/brianlee0113/hire-your-mck)), the chart type follows the relationship in the data ([FT Visual Vocabulary](https://github.com/Financial-Times/chart-doctor)), labels sit on the data and colour carries one meaning ([design principles](https://github.com/robinstickel/awesome-design-principles)), and the diagrams use one icon family ([Lucide](https://github.com/lucide-icons/lucide), ISC licence, in `assets/icons/`). Colours are kept minimal: greens for Vedanta, blues for HUL, greys for everything else.
 
-| File | Section | What it shows |
-|---|---|---|
-| `fig1_demerger_flow.png` | 1. Introduction | How a demerger works |
-| `fig2_group_structure.png` | 2. Reasons | Group structure after each demerger |
-| `fig3a_timeline_vedanta.png` | 2.1 | Vedanta's timeline |
-| `fig3b_timeline_hul.png` | 2.2 | HUL's timeline up to Magnum's open offer |
-| `fig4_vedanta_value.png` | 3.1 | One Vedanta share, ₹787.50 before and ₹933 after |
-| `fig5_kwil_listing.png` | 3.2 | KWIL listing against its reference price |
-| `fig6_cost_apportionment.png` | 4 | How the original cost was split |
-| `fig7_book_vs_market.png` | 4 | Book value share against market value share |
-| `fig8_takeaways.png` | 5 | Three lessons from the two cases |
-| `fig9_numbers_strip.png` | 3 | The two spin-offs in numbers |
-| `fig10_vrl_debt.png` | Working 2 | Gross debt of Vedanta Resources |
-| `fig11_open_offer.png` | Working 3 | Magnum's open offer for Kwality Wall's |
-| `fig12_networth_waffle.png` | Working 1 | How every ₹100 of a holder's cost was split |
+| File | Essay figure | Chart type | Title on the chart |
+|---|---|---|---|
+| `e1_demerger_flow.png` | Figure 1 | Process diagram | In a demerger the shareholders receive the new company's shares directly |
+| `e2_group_structure.png` | Figure 2 | Tree | Vedanta became five listed companies and HUL became two |
+| `e3a_timeline_vedanta.png` | Figure 3a | Timeline | Vedanta's split took 32 months from board approval to listing |
+| `e3b_timeline_hul.png` | Figure 3b | Timeline | HUL's ice-cream exit took 25 months from decision to open offer |
+| `e9_at_a_glance.png` | At a glance | Stat tiles | Same 1:1 route, opposite market results |
+| `e4_vedanta_value.png` | Figure 4 | Waterfall | One ₹787.50 Vedanta share became ₹933 across five companies (+18.5%) |
+| `e5_kwil_listing.png` | Figure 5 | Bars | Kwality Wall's listed 26% below reference, and the offer came in lower |
+| `e6_cost_apportionment.png` | Figure 6 | 100% stacked bars | Each parent kept most of the shareholders' original cost |
+| `e7_book_vs_market.png` | Figure 7 | Dumbbell | Aluminium carries 7% of the book cost but 56% of the market value |
+| `e8_takeaways.png` | Figure 8 | Three panels | Three lessons from the two demergers |
+
+The first essay set (`R/01–12_*.R` → `figures/`, Mint-style) is kept for reference; Workings 1–3 still use `fig10`–`fig12` from it.
 
 **Slide charts** (`R/ppt2/` → `figures/ppt2/`). The final deck uses this set: Inter font, axis lines and gridlines, units on every axis, labels on the data and one callout per chart. Vedanta's companies share a palette of greens, checked for colour-blind separation, and HUL uses blue.
 
@@ -110,7 +109,7 @@ On Linux, set a UTF-8 locale so the rupee sign renders: `LC_ALL=C.UTF-8 Rscript 
 submission/    final essay and deck (PDF, Word, PowerPoint)
 docs/          section workings 1-5 and the full source list
 data/          input CSVs; every row names its source
-R/             one script per essay figure, plus ppt/ and ppt2/ for the slides
+R/             essay2/ for the final essay charts, ppt2/ for the slides, older sets kept
 figures/       generated charts (PNG, 250 dpi)
 workings/      workings.R and its output
 assets/        slide previews and spot illustrations
