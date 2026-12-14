@@ -30,7 +30,7 @@ The ex-date fall in each parent's price matched the value handed to shareholders
 
 | File | What it is |
 |---|---|
-| [`submission/1_Essay_Spinoffs_Vedanta_HUL.pdf`](submission/1_Essay_Spinoffs_Vedanta_HUL.pdf) | Final essay, 12 pages, Chicago footnotes ([Word version](submission/1_Essay_Spinoffs_Vedanta_HUL.docx)) |
+| [`submission/1_Essay_Spinoffs_Vedanta_HUL.pdf`](submission/1_Essay_Spinoffs_Vedanta_HUL.pdf) | Final essay, 11 pages, Chicago footnotes ([Word version](submission/1_Essay_Spinoffs_Vedanta_HUL.docx)) |
 | [`submission/2_PPT_Spinoffs_Vedanta_HUL.pdf`](submission/2_PPT_Spinoffs_Vedanta_HUL.pdf) | Final slide deck, 8 slides ([PowerPoint with speaker notes](submission/2_PPT_Spinoffs_Vedanta_HUL.pptx)) |
 | [`docs/section_workings/`](docs/section_workings/) | One working file per essay section (Workings 1–5) and the full list of 52 sources |
 | [`workings/workings.R`](workings/workings.R) | The essay's calculations, re-run in R ([output](workings/workings_output.txt)) |
