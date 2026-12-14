@@ -66,12 +66,12 @@ Every chart in the essay and the deck is drawn in R with ggplot2 from the CSV fi
 | `e2_group_structure.png` | Figure 2 | Tree | Vedanta became five listed companies and HUL became two |
 | `e3a_timeline_vedanta.png` | Figure 3a | Timeline | Vedanta's split took 32 months from board approval to listing |
 | `e3b_timeline_hul.png` | Figure 3b | Timeline | HUL's ice-cream exit took 25 months from decision to open offer |
-| `e9_at_a_glance.png` | At a glance | Stat tiles | Same 1:1 route, opposite market results |
+| `e9_at_a_glance.png` | At a glance | Comparison table | Same 1:1 route, opposite market results |
 | `e4_vedanta_value.png` | Figure 4 | Waterfall | One ₹787.50 Vedanta share became ₹933 across five companies (+18.5%) |
 | `e5_kwil_listing.png` | Figure 5 | Bars | Kwality Wall's listed 26% below reference, and the offer came in lower |
 | `e6_cost_apportionment.png` | Figure 6 | 100% stacked bars | Each parent kept most of the shareholders' original cost |
 | `e7_book_vs_market.png` | Figure 7 | Dumbbell | Aluminium carries 7% of the book cost but 56% of the market value |
-| `e8_takeaways.png` | Figure 8 | Three panels | Three lessons from the two demergers |
+| `e8_takeaways.png` | Figure 8 | Numbered list | Three lessons from the two demergers |
 
 The first essay set (`R/01–12_*.R` → `figures/`, Mint-style) is kept for reference; Workings 1–3 still use `fig10`–`fig12` from it.
 

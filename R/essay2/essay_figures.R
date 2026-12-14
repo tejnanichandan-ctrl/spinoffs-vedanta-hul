@@ -127,24 +127,25 @@ p3b <- timeline(th, pal$hul, "HUL's ice-cream exit took 25 months from decision 
                 c("8 months", "11 months", "1 month", "4 days", "10 weeks", "1 month", "1 month"))
 save_fig(p3b, "e3b_timeline_hul", 2.0)
 
-# ---------- At a glance: numbers strip ----------
-tiles <- data.frame(
-  row = rep(c(1, 0), each = 4), col = rep(0:3, 2),
-  big = c("1 → 5", "+18.5%", "52.34%", "15 Jun 2026", "1 → 2", "−25.9%", "98.09%", "16 Feb 2026"),
-  small = c("listed companies", "value of one original share", "of cost kept by Vedanta Ltd", "new shares listed",
-            "listed companies", "KWIL debut vs reference", "of cost kept by HUL", "Kwality Wall's listed"),
-  fill = rep(c(pal$ved, pal$hul), each = 4))
-pg <- ggplot() + coord_cartesian(xlim = c(0, 100), ylim = c(0, 20), expand = FALSE) + theme_diagram() +
-  labs(title = "Same 1:1 route, opposite market results", subtitle = "The two spin-offs in eight numbers") +
-  txt(0, 15, "Vedanta", 8, "bold", pal$ved, hjust = 0) + txt(0, 5, "HUL", 8, "bold", pal$hul, hjust = 0)
-for (i in seq_len(nrow(tiles))) {
-  x0 <- 13 + tiles$col[i] * 22; y0 <- tiles$row[i] * 10 + 0.8
-  pg <- pg + box(x0, y0, 21, 8.4, "white", pal$grid) +
-    annotate("rect", xmin = x0, xmax = x0 + 0.9, ymin = y0, ymax = y0 + 8.4, fill = tiles$fill[i]) +
-    txt(x0 + 2.4, y0 + 5.6, tiles$big[i], 10.5, "bold", tiles$fill[i], hjust = 0) +
-    txt(x0 + 2.4, y0 + 2.2, tiles$small[i], 6.4, col = pal$sub, hjust = 0)
-}
-save_fig(pg, "e9_at_a_glance", 1.75)
+# ---------- At a glance: a plain comparison table (thin rules, no boxes) ----------
+gl <- data.frame(
+  metric = c("Listed companies after the split", "Market result", "Original cost kept by the parent", "New shares listed"),
+  ved = c("1 → 5", "+18.5%", "52.34%", "15 Jun 2026"),
+  vedn = c("parent plus four new companies", "value of one original share", "rest split across four new companies", "Vedanta's four companies"),
+  hul = c("1 → 2", "−25.9%", "98.09%", "16 Feb 2026"),
+  huln = c("HUL plus Kwality Wall's", "Kwality Wall's debut vs reference", "1.91% went to Kwality Wall's", "Kwality Wall's"))
+ny <- nrow(gl); yy <- rev(seq_len(ny)) * 10
+pg <- ggplot() + coord_cartesian(xlim = c(0, 100), ylim = c(4, ny * 10 + 9), expand = FALSE) + theme_diagram() +
+  labs(title = "Same 1:1 route, opposite market results", subtitle = "The two spin-offs in four measures") +
+  txt(40, ny * 10 + 6.5, "Vedanta", 8.5, "bold", pal$ved, hjust = 0) + txt(71, ny * 10 + 6.5, "HUL", 8.5, "bold", pal$hul, hjust = 0) +
+  annotate("segment", x = 0, xend = 100, y = ny * 10 + 4, yend = ny * 10 + 4, colour = pal$ink, linewidth = 0.5) +
+  annotate("segment", x = 0, xend = 100, y = yy - 5, yend = yy - 5, colour = pal$grid, linewidth = 0.35) +
+  annotate("text", x = 0, y = yy, label = gl$metric, hjust = 0, family = FONT, size = 7.6 / .pt, colour = pal$ink) +
+  annotate("text", x = 40, y = yy + 1.6, label = gl$ved, hjust = 0, family = FONT, fontface = "bold", size = 9 / .pt, colour = pal$ink) +
+  annotate("text", x = 40, y = yy - 2.3, label = gl$vedn, hjust = 0, family = FONT, size = 6.6 / .pt, colour = pal$sub) +
+  annotate("text", x = 71, y = yy + 1.6, label = gl$hul, hjust = 0, family = FONT, fontface = "bold", size = 9 / .pt, colour = pal$ink) +
+  annotate("text", x = 71, y = yy - 2.3, label = gl$huln, hjust = 0, family = FONT, size = 6.6 / .pt, colour = pal$sub)
+save_fig(pg, "e9_at_a_glance", 2.05)
 
 # ---------- Figure 4: value bridge (waterfall) ----------
 v <- read_csv("data/vedanta_value_per_share.csv", show_col_types = FALSE)
@@ -233,22 +234,20 @@ p7 <- ggplot(bm, aes(y = company)) + theme_essay() +
   scale_colour_identity() + scale_x_continuous(labels = function(x) paste0(x, "%"), limits = c(0, 62), breaks = seq(0, 60, 20), expand = c(0, 0))
 save_fig(p7, "e7_book_vs_market", 2.55)
 
-# ---------- Figure 8: three lessons ----------
-L <- data.frame(x = c(1, 34.5, 68), icon = c("scale", "search", "calculator"),
-                head = c("No value is made\non the day", "The market prices\neach part alone", "Books use book value,\nnot market value"),
-                num = c("₹787.50 → ₹933", "+18.5% vs −25.9%", "7.15% vs 55.9%"),
-                body = c("The parent's price fall on the\nex-date equals the value handed\nto holders as new shares",
-                         "Vedanta's parts were worth more\nalone; Kwality Wall's listed below\nits reference price",
-                         "Aluminium's share of Vedanta's\ncost against its share of\nmarket value at listing"),
-                col = c(pal$ink, pal$ved, pal$hul))
-p8 <- ggplot() + coord_fixed(xlim = c(0, 100), ylim = c(0, 36), expand = FALSE) + theme_diagram() +
-  labs(title = "Three lessons from the two demergers", subtitle = "What both cases show about spin-offs as a restructuring tool")
-for (i in 1:3) {
-  x0 <- L$x[i]
-  p8 <- p8 + box(x0, 0, 31, 36, pal$grey_l) + annotate("rect", xmin = x0, xmax = x0 + 31, ymin = 35, ymax = 36, fill = L$col[i]) +
-    icon(L$icon[i], c("k", "g", "b")[i], x0 + 5, 29.5, 6) +
-    txt(x0 + 9.5, 29.5, L$head[i], 7.6, "bold", hjust = 0) +
-    txt(x0 + 2.5, 19.5, L$num[i], 10.5, "bold", L$col[i], hjust = 0) +
-    txt(x0 + 2.5, 9, L$body[i], 6.8, col = pal$sub, hjust = 0, lh = 1.1)
-}
-save_fig(p8, "e8_takeaways", 2.55)
+# ---------- Figure 8: three lessons as numbered rows (no boxes or icons) ----------
+L <- data.frame(n = c("1", "2", "3"),
+  head = c("No value is created on the day", "The market prices each part on its own", "The books use book value, not market value"),
+  num = c("₹787.50 → ₹933", "+18.5% vs −25.9%", "7.15% vs 55.9%"),
+  body = c("The parent's price fall on the ex-date equals the value handed to holders as new shares.",
+           "Vedanta's parts were worth more apart; Kwality Wall's listed below its reference price.",
+           "Aluminium's share of Vedanta's cost compared with its share of market value at listing."))
+yy <- c(30, 19, 8)
+p8 <- ggplot() + coord_cartesian(xlim = c(0, 100), ylim = c(2, 36.5), expand = FALSE) + theme_diagram() +
+  labs(title = "Three lessons from the two demergers", subtitle = "Each lesson with the number that shows it") +
+  annotate("segment", x = 0, xend = 100, y = 36, yend = 36, colour = pal$ink, linewidth = 0.5) +
+  annotate("segment", x = 0, xend = 100, y = c(24.5, 13.5), yend = c(24.5, 13.5), colour = pal$grid, linewidth = 0.35) +
+  annotate("text", x = 1, y = yy + 1.5, label = L$n, hjust = 0, family = FONT, fontface = "bold", size = 16 / .pt, colour = pal$grey) +
+  annotate("text", x = 7, y = yy + 2.6, label = L$head, hjust = 0, family = FONT, fontface = "bold", size = 8.6 / .pt, colour = pal$ink) +
+  annotate("text", x = 7, y = yy - 1.6, label = L$body, hjust = 0, family = FONT, size = 7.2 / .pt, colour = pal$sub) +
+  annotate("text", x = 100, y = yy + 2.6, label = L$num, hjust = 1, family = FONT, fontface = "bold", size = 9 / .pt, colour = pal$ink)
+save_fig(p8, "e8_takeaways", 2.3)
