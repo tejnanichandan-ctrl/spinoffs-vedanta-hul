@@ -6,9 +6,9 @@
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(readr); library(tidyr) })
 FONT <- "Inter"
 pal <- list(
-  ved = "#2F6B1A", alu = "#6BAA2C", oil = "#00968F", pow = "#D08A0E", iron = "#8A5CC2",
+  ved = "#2F6B1A", alu = "#4F8A2E", oil = "#5E9447", pow = "#8DB878", iron = "#B9D3A8",  # minimal palette: one green family
   hul = "#1F5FAE", kwil = "#8DB6E8",
-  grey = "#B8BDC4", ink = "#1E2329", sub = "#5B616B", grid = "#E3E6EA", gold = "#9A6B1F"
+  grey = "#B8BDC4", ink = "#1E2329", sub = "#5B616B", grid = "#E3E6EA", gold = "#1E2329"
 )
 ved_cols <- c("Vedanta Ltd" = pal$ved, "Aluminium" = pal$alu, "Oil & Gas" = pal$oil, "Power" = pal$pow, "Iron & Steel" = pal$iron)
 theme_case <- function(base = 15) {

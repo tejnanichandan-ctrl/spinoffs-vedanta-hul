@@ -12,7 +12,7 @@ p <- ggplot(d, aes(y = company)) +
   geom_point(aes(x = book), size = 5, colour = pal$grey) +
   geom_text(aes(x = book, label = sprintf("%.1f", book)), vjust = -1.15, family = FONT, size = 4, colour = pal$sub) +
   geom_text(aes(x = market, label = sprintf("%.1f", market)), vjust = -1.15, family = FONT, fontface = "bold", size = 4.3, colour = pal$ink) +
-  scale_colour_manual(values = c(`TRUE` = pal$ved, `FALSE` = "#B5503C")) +
+  scale_colour_manual(values = c(`TRUE` = pal$ved, `FALSE` = "#8A9099")) +
   scale_x_continuous(limits = c(0, 62), breaks = seq(0, 60, 10), labels = function(x) paste0(x, "%"), expand = c(0, 0)) +
   labs(x = "Share of the Vedanta total (%)", y = NULL) +
   theme_case(15) +
